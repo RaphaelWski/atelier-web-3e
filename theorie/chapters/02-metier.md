@@ -2,7 +2,7 @@
 transition: fade-out
 ---
 
-# 👨‍💻 Mon métier en 30 secondes
+# <span class="title-emoji">👨‍💻</span> Mon métier en 30 secondes 
 
 <div class="grid grid-cols-2 gap-4 mt-6">
   <div class="card">🏗️ <b>Je construis</b> des sites et des applications web</div>
@@ -15,16 +15,16 @@ transition: fade-out
 Un développeur web, c'est un peu un <b>cuisinier</b>, un <b>artisan</b> et un <b>détective</b> à la fois. 🍳🛠️🕵️
 </div>
 
-@@@ notes
+<!--
 - Insister sur le côté résolution de problèmes : « le bug » est un compagnon quotidien.
 - Dire brièvement votre parcours (études, comment on devient dev).
-@@@
+-->
 
 ---
 transition: slide-up
 ---
 
-# ⏰ Une journée type
+# <span class="title-emoji">⏰</span> Une journée type
 
 <div class="timeline mt-4">
   <div class="tl-item"><span>9h00</span> Réunion d'équipe : on décide <b>quoi construire</b></div>
@@ -39,7 +39,7 @@ transition: slide-up
 <span class="neon">Le secret ?</span> Personne ne code 8h d'affilée. On réfléchit, on cherche, on discute. 🤔💬
 </div>
 
-@@@ notes
+<!--
 - La « revue de code » : un collègue relit le travail pour éviter les erreurs → lien fort avec Git, montré plus tard.
 - Insister : le dev ne connaît pas tout, il sait CHERCHER.
-@@@
+-->

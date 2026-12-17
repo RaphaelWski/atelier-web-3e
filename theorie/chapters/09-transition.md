@@ -2,7 +2,7 @@
 layout: center
 ---
 
-# 🎮 Place à l'atelier ! (45 minutes)
+# <span class="title-emoji">🎮</span> Place à l'atelier ! (45 minutes)
 
 Vous allez choisir <b>une mission</b> parmi 4. Chaque mission a sa difficulté ⭐.
 
@@ -17,8 +17,8 @@ Vous allez choisir <b>une mission</b> parmi 4. Chaque mission a sa difficulté �
 ➡️ Le menu des missions est sur la page <code>index.html</code> du dossier <b>pratique</b>. À vous !
 </div>
 
-@@@ notes
+<!--
 - Présenter brièvement le hub (pratique/index.html) avant de lancer les stagiaires.
 - Rappeler : 45 min, une mission au choix, puis on se re-retrouve pour le debrief.
 - Si besoin, aider sur le Pokédex (le plus technique) ou switcher de mission après 20 min.
-@@@
+-->

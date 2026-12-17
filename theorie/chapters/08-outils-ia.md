@@ -2,7 +2,7 @@
 transition: fade-out
 ---
 
-# 🧰 Les outils du métier (et comment on devient bon)
+# <span class="title-emoji">🧰</span> Les outils du métier (et comment on devient bon)
 
 <div class="stack mt-6">
   <div class="stack-item">🖊️ <b>Un éditeur de code</b> (VS Code) — là où on écrit le texte</div>
@@ -16,16 +16,16 @@ transition: fade-out
 La vraie compétence n°1 ? <b>Ne pas se décourager.</b> Chaque « erreur » est une leçon gratuite. 💪
 </div>
 
-@@@ notes
+<!--
 - Montrer quickref.me rapidement (c'est la "fiche mémo" qu'ils peuvent garder imprimée).
 - Mise en garde : les docs en anglais → le dev apprend très vite l'anglais utile (Git, HTML, etc.).
-@@@
+-->
 
 ---
 transition: slide-up
 ---
 
-# 🤖 L'IA et le développeur, aujourd'hui
+# <span class="title-emoji">🤖</span> L'IA et le développeur, aujourd'hui
 
 <div class="card mt-6">
   L'IA (type <b>Copilot, ChatGPT</b>) rend les devs <b>plus rapides</b>… pas inutiles. 😌
@@ -40,7 +40,7 @@ transition: slide-up
 Autrement dit : comprendre l'IA, c'est déjà <b>devenir un meilleur dev</b>. 🎓
 </div>
 
-@@@ notes
+<!--
 - Question : « L'IA va-t-elle remplacer les développeurs ? » → discuter 1 min : elle remplace certaines tâches, pas le jugement.
 - Faire le lien avec la mission « L'IA lit les mots (tokens) » de l'atelier.
-@@@
+-->

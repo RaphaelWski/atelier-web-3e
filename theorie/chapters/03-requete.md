@@ -2,7 +2,7 @@
 transition: fade-out
 ---
 
-# 🖱️ Vous cliquez… et ensuite ?
+# <span class="title-emoji">🖱️</span> Vous cliquez… et ensuite ?
 
 <div class="mt-4 text-lg"></div>
 
@@ -20,15 +20,15 @@ Voici ce que fait votre navigateur, étape par étape :
 Tout ça en <b>&lt; 1 seconde</b>. 🏎️ <span class="opacity-70">— et pourtant, ça tombe en panne parfois.</span>
 </div>
 
-@@@ notes
+<!--
 - Reprendre les mots-clés : DNS, HTTP, requête/réponse. On les revoit juste après en interactif.
-@@@
+-->
 
 ---
 layout: center
 ---
 
-# 🎬 Le cycle d'une requête, en version animée
+# <span class="title-emoji">🎬</span> Le cycle d'une requête, en version animée
 
 Une animation qui montre le trajet complet : **vous → Internet → les serveurs du monde → vous**.
 
@@ -45,8 +45,8 @@ Une animation qui montre le trajet complet : **vous → Internet → les serveur
 Mots à retenir : <code>client</code> · <code>serveur</code> · <code>DNS</code> · <code>HTTP</code> · <code>réponse</code>
 </div>
 
-@@@ notes
+<!--
 - OUVREZ l'onglet et faites l'animation une fois, pas à pas, en commentant.
 - Pendant l'animation : demandez aux stagiaires de décrire ce qu'ils voient (le trajet qui part de l'ordinateur, passe par des serveurs…).
 - Revenir à la présentation ensuite.
-@@@
+-->

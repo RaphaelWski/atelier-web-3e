@@ -20,8 +20,11 @@ npm install        # une seule fois
 npm run dev        # ouvre le navigateur sur http://localhost:3030
 ```
 
-Clavier Slidev utile en direct : `F` plein écran, `O` vue d'ensemble, `S` notes du présentateur,
-clic directionnel, `<`/`>` pour naviguer dans le diaporama.
+Utilise les flèches pour naviguer et `O` pour la vue d'ensemble. Pour voir tes notes,
+clique sur **Presenter Mode** dans la barre de navigation : ouvre cette vue sur ton
+écran et laisse la présentation normale sur l'écran des élèves. Les notes ne sont
+pas affichées dans la présentation normale ; elles restent toutefois accessibles
+dans les sources et dans la vue présentateur.
 
 > Export PDF de secours : `npm run export` (nécessite Chromium une fois, téléchargement
 > automatique au premier lancement). Pratique si la connexion Internet flanche dans la salle.
@@ -30,15 +33,16 @@ clic directionnel, `<`/`>` pour naviguer dans le diaporama.
 
 | Chapitre | Durée | Fichier | Outil / visuel associé |
 |----------|-------|---------|------------------------|
-| Couverture + accroche | 3 min | `slides.md` | 🎮 [my-room-in-3d](https://my-room-in-3d.vercel.app/) (iframe dans le deck ✅) |
-| Le métier | 3 min | `chapters/01` | — |
-| Comment marche un clic | 8 min | `chapters/02-metier.md` | ▶️ [designed-to-scale → Request Lifecycle](https://designed-to-scale.vercel.app/#/request-lifecycle/1) (ouvrir) |
-| Réseau & sécurité | 6 min | `chapters/03-requete.md` | 🔐 [well-kept-secrets → What runs on crypto](https://well-kept-secrets.vercel.app/#/what-runs-on-crypto/1) (ouvrir) |
-| Le langage (HTML/CSS/JS) | 7 min | `chapters/04-reseau.md` | ✏️ [Coddy Playground HTML](https://coddy.tech/playground/fr/html) (ouvrir) |
-| Les API | 5 min | `chapters/05-langage.md` | 🧪 [Hoppscotch](https://hoppscotch.io/) + [PokeAPI](https://pokeapi.co/) |
-| Git | 4 min | `chapters/06-api.md` | — |
-| Outils & IA | 5 min | `chapters/07-git.md`, `chapters/08-outils-ia.md` | 📘 [quickref.me](https://quickref.me/) |
-| Transition atelier | 3 min | `chapters/09-transition.md` | — |
+| Couverture | 2 min | `slides.md` | — |
+| Le métier | 5 min | `chapters/02-metier.md` | — |
+| Web et Internet | 3 min | `chapters/01-intro.md`, `chapters/04-reseau.md` | — |
+| Comment marche un clic | 7 min | `chapters/03-requete.md` | ▶️ [Request Lifecycle](https://designed-to-scale.vercel.app/#/request-lifecycle/1) |
+| HTML, CSS et JavaScript | 7 min | `chapters/05-langage.md` | ✏️ [Coddy Playground HTML](https://coddy.tech/playground/fr/html) |
+| Les API | 5 min | `chapters/06-api.md` | 🧪 [Hoppscotch](https://hoppscotch.io/) + [Tyradex](https://tyradex.app/api/v1/pokemon/pikachu) |
+| Git, outils et IA | 6 min | `chapters/07-git.md`, `chapters/08-outils-ia.md` | 📘 [quickref.me](https://quickref.me/) |
+| Protocoles et sécurité | 5 min | `chapters/10-protocoles.md` | 🔐 [What runs on crypto](https://well-kept-secrets.vercel.app/#/what-runs-on-crypto/1) |
+| Le web en 3D | 3 min | `chapters/11-web-3d.md` | 🎮 [my-room-in-3d](https://my-room-in-3d.vercel.app/) |
+| Transition atelier | 2 min | `chapters/09-transition.md` | — |
 
 > ⚠️ **Important** : `designed-to-scale`, `well-kept-secrets`, `coddy` et `hoppscotch`
 > **bloquent l'iframe** (X-Frame-Options). Le deck affiche donc de gros boutons
@@ -83,4 +87,5 @@ clic directionnel, `<`/`>` pour naviguer dans le diaporama.
 - Slides interactives : [Designed to Scale — System Design](https://designed-to-scale.vercel.app/), [Well-Kept Secrets](https://well-kept-secrets.vercel.app/)
 - [my-room-in-3d](https://my-room-in-3d.vercel.app/) — démo Three.js immersive
 - [Coddy (playground HTML)](https://coddy.tech/playground/fr/html) · [Hoppscotch](https://hoppscotch.io/) · [quickref.me](https://quickref.me/)
+- [Tyradex](https://tyradex.app/) — API utilisée dans la présentation et l'atelier
 - [PokeAPI](https://pokeapi.co/) via [le guide Pokédex](https://pokeapi.co/how-tos/pokedex-promise-v2)

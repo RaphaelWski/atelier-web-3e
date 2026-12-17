@@ -2,7 +2,7 @@
 transition: fade-out
 ---
 
-# 🧱 HTML · 🎨 CSS · 🕹️ JavaScript
+# <span class="title-emoji">🧱</span> HTML · <span class="title-emoji">🎨</span> CSS · <span class="title-emoji">🕹️</span> JavaScript
 
 Toutes les pages web sont faites de ces **3 ingrédients** :
 
@@ -31,16 +31,16 @@ Toutes les pages web sont faites de ces **3 ingrédients** :
 Un site sans le cerveau = <b>statique</b>. Avec le cerveau = <b>interactif</b> ✨
 </div>
 
-@@@ notes
+<!--
 - Donner un exemple concret sur une vraie page (la page d'accueil du site de l'école ?).
 - Le menu qui se déroule, le bouton "j'aime" qui change de couleur… = JavaScript.
-@@@
+-->
 
 ---
 transition: slide-up
 ---
 
-# 👀 Le code, ça ressemble à quoi ?
+# <span class="title-emoji">👀</span> Le code, ça ressemble à quoi ?
 
 Du texte. Rien que du texte. Mais dans un langage avec des règles.
 
@@ -61,16 +61,16 @@ Du texte. Rien que du texte. Mais dans un langage avec des règles.
 Augmentez la police du <code>&lt;h1&gt;</code>, changez la couleur… et vous "codez". C'est aussi simple que ça 🤯
 </div>
 
-@@@ notes
-- Expliquer les balises : <tag> s'ouvre, </tag> se ferme (comme un sandwich).
+<!--
+- Expliquer les balises : `<tag>` s'ouvre, `</tag>` se ferme (comme un sandwich).
 - Le navigateur lit ce texte et l'affiche. C'est tout !
-@@@
+-->
 
 ---
 layout: center
 ---
 
-# ✏️ Le terrain de jeu : on modifie en direct
+# <span class="title-emoji">✏️</span> Le terrain de jeu : on modifie en direct
 
 Dans ce bac à sable, vous tapez du code et le **résultat change instantanément**.
 
@@ -87,9 +87,9 @@ Dans ce bac à sable, vous tapez du code et le **résultat change instantanémen
 👉 <b>Juste là ensemble</b> : on change le texte, la couleur, la police… <b>puis c'est vous qui proposez !</b>
 </div>
 
-@@@ notes
+<!--
 - En direct : modifier le titre, changer une couleur en direct devant eux.
 - Laisser les 2 stagiaires proposer une modification chacun (texte, couleur de fond, emoji).
 - Rappel : HTML structure, CSS décoration. On vient de le voir → on le pratique maintenant.
 - Revenir à la présentation pour la suite.
-@@@
+-->

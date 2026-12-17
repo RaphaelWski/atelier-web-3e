@@ -44,6 +44,10 @@ h1 {
   background-clip: text;
   color: transparent;
 }
+.title-emoji {
+  color: #e2e8f0;
+  -webkit-text-fill-color: currentColor;
+}
 .sub { opacity: 0.85; margin-top: 0.3rem; }
 
 .pokedex-main {
