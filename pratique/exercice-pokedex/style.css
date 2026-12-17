@@ -179,6 +179,21 @@ h1 {
 .card-actions { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 1rem; }
 .nav-btns { display: flex; gap: 0.7rem; }
 
+.team { margin-top: 2rem; }
+.team h2 { font-size: 1.3rem; }
+.team-grid { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.team-slot {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.team-slot img { width: 70px; height: 70px; object-fit: contain; }
+.team-slot button { cursor: pointer; }
+
 /* ---------- Messages ---------- */
 .msg-box {
   margin-top: 1.6rem;

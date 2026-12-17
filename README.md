@@ -63,8 +63,12 @@ clic directionnel, `<`/`>` pour naviguer dans le diaporama.
 
 ### Conseils d'accompagnement
 - **Projet Pokédex (mission la plus technique)** : les stagiaires complètent
-  `exercice-pokedex/script.js` (3 missions listées sur la page). La version finie est dans
-  `pokedex/` (« 👀 Voir la correction »). Les deux utilisent l'**API Tyradex**
+  `exercice-pokedex/script.js` : afficher les statistiques en texte, brancher les
+  boutons de navigation, puis celui qui ajoute un Pokémon à l'équipe. Les barres de
+  statistiques sont un bonus. Les indices sont sur la page et l'équipe est déjà
+  prête à s'afficher. La correction est dans `pokedex/` (« 👀 Voir la correction ») :
+  retrouve les mêmes missions dans `renderPokemon`, avec les barres et quelques
+  fonctionnalités supplémentaires. Les deux utilisent l'**API Tyradex**
   (https://tyradex.app/) qui accepte les **noms français** — du coup « dracaufeu » ou « évoli »
   fonctionnent du premier coup, comme le brouillon Gemini. L'exercice charge « pikachu »
   automatiquement à l'ouverture pour ne jamais montrer une page vide.

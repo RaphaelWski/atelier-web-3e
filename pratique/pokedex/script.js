@@ -1,15 +1,5 @@
-/* ============================================================
-   Mon Pokédex — VERSION COMPLÈTE (la « correction »)
-   ------------------------------------------------------------
-   L'API Tyradex (https://tyradex.app/) accepte les NOMS FRANÇAIS :
-      https://tyradex.app/api/v1/pokemon/dracaufeu
-
-   On fait tout avec async / await, la version moderne de
-   « attends que le serveur réponde, puis continue ».
-   ============================================================ */
-
 const API_BASE = "https://tyradex.app/api/v1/pokemon/";
-const MAX_DEX   = 1025; // le Pokédex national s'arrête là !
+const MAX_DEX   = 1025;
 
 const searchInput = document.getElementById("search-input");
 const searchBtn   = document.getElementById("search-btn");
@@ -17,41 +7,21 @@ const randomBtn   = document.getElementById("random-btn");
 const resultBox   = document.getElementById("result");
 
 const TEAM_KEY = "pokedex-equipe";
-let currentId  = null;          // numéro du Pokémon affiché (pour Précédent / Suivant)
-let shiny      = false;         // vrai si on affiche le sprite shiny ✨
-let currentPokemon = null;      // les données du Pokémon affiché
+let currentId  = null;
+let shiny      = false;
+let currentPokemon = null;
 
-/* ------------------------------------------------------------
-   COULEURS DES TYPES (par nom français, sans accents)
-   ------------------------------------------------------------ */
 const TYPE_COLORS = {
-  fe: "#ef4444",      /* Feu       */
-  eau: "#3b82f6",     /* Eau       */
-  plante: "#22c55e",  /* Plante    */
-  electrik: "#eab308",/* Électrik  */
-  psy: "#ec4899",     /* Psy       */
-  glace: "#38bdf8",   /* Glace     */
-  dragon: "#6366f1",  /* Dragon    */
-  tenebres: "#9333ea",/* Ténèbres  */
-  fee: "#f472b6",     /* Fée       */
-  insecte: "#a3e635", /* Insecte   */
-  roche: "#b45309",   /* Roche     */
-  sol: "#d97706",     /* Sol       */
-  vol: "#60a5fa",     /* Vol       */
-  poison: "#a855f7",  /* Poison    */
-  acier: "#94a3b8",   /* Acier     */
-  combat: "#f97316",  /* Combat    */
-  normal: "#9ca3af",  /* Normal    */
-  spectre: "#8b5cf6", /* Spectre   */
-  stellar: "#facc15", /* Stellaire */
+  feu: "#ef4444", eau: "#3b82f6", plante: "#22c55e", electrik: "#eab308",
+  psy: "#ec4899", glace: "#38bdf8", dragon: "#6366f1", tenebres: "#9333ea",
+  fee: "#f472b6", insecte: "#a3e635", roche: "#b45309", sol: "#d97706",
+  vol: "#60a5fa", poison: "#a855f7", acier: "#94a3b8", combat: "#f97316",
+  normal: "#9ca3af", spectre: "#8b5cf6", stellaire: "#facc15",
 };
 
 const colorOf = (typeName) =>
   TYPE_COLORS[typeName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")] || "#9ca3af";
 
-/* ------------------------------------------------------------
-   1. Événements — Chercher, Surprise, Entrée
-   ------------------------------------------------------------ */
 searchBtn.addEventListener("click", doSearch);
 searchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") doSearch(); });
 randomBtn.addEventListener("click", () => fetchPokemon(Math.floor(Math.random() * 151) + 1));
@@ -65,15 +35,10 @@ function doSearch() {
   fetchPokemon(cleanName(raw));
 }
 
-/* Les accents ne gênent pas Tyradex, mais on les retire quand même
-   pour être sûrs : « évoli » et « evoli » donnent le même résultat. */
 function cleanName(str) {
   return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-/* ------------------------------------------------------------
-   2. fetchPokemon — demander les données à l'API
-   ------------------------------------------------------------ */
 async function fetchPokemon(idOrName) {
   renderLoading();
   currentPokemon = null;
@@ -91,37 +56,32 @@ async function fetchPokemon(idOrName) {
     currentPokemon = data;
     currentId = data.pokedex_id;
     shiny = false;
-    render(data);
+    renderPokemon(data);
 
   } catch (err) {
     renderMessage(`😢 <b>${err.message || "Oups, erreur réseau"}</b> !<br/>Vérifie l'orthographe (en français si possible), ou réessaie plus tard.`);
   }
 }
 
-/* ------------------------------------------------------------
-   3. Afficher le Pokémon
-   ------------------------------------------------------------ */
-function render(pokemon) {
+function renderPokemon(pokemon) {
   const id    = pokemon.pokedex_id;
   const types = pokemon.types || [];
   const color = colorOf(types[0]?.name || "normal");
 
   const typesHtml = types
-    .map((t) => `<span class="type-chip" style="--chip-color: ${colorOf(t.name)}">${t.name}</span>`)
+    .map((type) => `<span class="type-chip" style="--chip-color: ${colorOf(type.name)}">${type.name}</span>`)
     .join("");
 
-  const statsHtml = [
-    ["hp", "PV"], ["atk", "Attaque"], ["def", "Défense"],
-    ["spe_atk", "Atq. Spé."], ["spe_def", "Déf. Spé."], ["vit", "Vitesse"],
-  ].map(([key, label]) => {
-    const val = pokemon.stats?.[key] ?? 0;
-    return `
-      <div class="stat-row">
-        <div class="stat-label">${label}</div>
-        <div class="stat-bar"><div class="stat-fill" style="width:${Math.min(100, Math.round((val / 255) * 100))}%"></div></div>
-        <div class="stat-val">${val}</div>
-      </div>`;
-  }).join("");
+  // Mission ① : les statistiques (avec les barres en bonus).
+  const stats = pokemon.stats || {};
+  const statsHtml = `
+    ${statHtml("PV", stats.hp)}
+    ${statHtml("Attaque", stats.atk)}
+    ${statHtml("Défense", stats.def)}
+    ${statHtml("Atq. Spé.", stats.spe_atk)}
+    ${statHtml("Déf. Spé.", stats.spe_def)}
+    ${statHtml("Vitesse", stats.vit)}
+  `;
 
   const sprite = shiny ? pokemon.sprites.shiny : pokemon.sprites.regular;
 
@@ -164,35 +124,38 @@ function render(pokemon) {
     </div>
   `;
 
-  // On branche les boutons de la carte
-  document.getElementById("shiny-btn").addEventListener("click", toggleShiny);
-  document.getElementById("prev-btn").addEventListener("click", () => moveBy(-1));
-  document.getElementById("next-btn").addEventListener("click", () => moveBy(1));
+  // Mission ② : Précédent et Suivant.
+  document.getElementById("prev-btn").addEventListener("click", () => {
+    if (currentId > 1) fetchPokemon(currentId - 1);
+    else toast("Déjà le tout premier Pokémon ! 😅");
+  });
+  document.getElementById("next-btn").addEventListener("click", () => {
+    if (currentId < MAX_DEX) fetchPokemon(currentId + 1);
+    else toast("C'est la fin du Pokédex ! 🏁");
+  });
+
+  // Mission ③ : Attraper.
   document.getElementById("catch-btn").addEventListener("click", catchIt);
+  document.getElementById("shiny-btn").addEventListener("click", toggleShiny);
 }
 
-/* ------------------------------------------------------------
-   4. Bouton ✨ shiny / normal
-   ------------------------------------------------------------ */
+function statHtml(label, stat) {
+  const value = stat ?? 0;
+  const width = Math.min(100, Math.round((value / 255) * 100));
+  return `
+    <div class="stat-row">
+      <div class="stat-label">${label}</div>
+      <div class="stat-bar"><div class="stat-fill" style="width: ${width}%"></div></div>
+      <div class="stat-val">${value}</div>
+    </div>
+  `;
+}
+
 function toggleShiny() {
   shiny = !shiny;
-  if (currentPokemon) render(currentPokemon);
+  if (currentPokemon) renderPokemon(currentPokemon);
 }
 
-/* ------------------------------------------------------------
-   5. Précédent / Suivant
-   ------------------------------------------------------------ */
-function moveBy(delta) {
-  if (currentId === null) return;
-  const next = currentId + delta;
-  if (next < 1) { toast("Déjà le tout premier Pokémon ! 😅"); return; }
-  if (next > MAX_DEX) { toast("C'est la fin du Pokédex ! 🏁"); return; }
-  fetchPokemon(next);
-}
-
-/* ------------------------------------------------------------
-   6. Attraper ! → « Mon équipe »
-   ------------------------------------------------------------ */
 function catchIt() {
   if (!currentPokemon) return;
 
@@ -219,9 +182,6 @@ function catchIt() {
   toast(`🎉 ${slot.name} attrapé !`);
 }
 
-/* ------------------------------------------------------------
-   7. Mon équipe — affichage + gestion
-   ------------------------------------------------------------ */
 function loadTeam() {
   try { return JSON.parse(localStorage.getItem(TEAM_KEY)) || []; }
   catch { return []; }
@@ -260,9 +220,6 @@ function removeFromTeam(idx) {
   renderTeam();
 }
 
-/* ------------------------------------------------------------
-   8. Petit texte « évolutions »
-   ------------------------------------------------------------ */
 function evolHtml(pokemon) {
   const parts = [];
   const pre  = pokemon.evolution?.pre  || [];
@@ -276,9 +233,6 @@ function evolHtml(pokemon) {
     : "";
 }
 
-/* ------------------------------------------------------------
-   9. États : chargement / message
-   ------------------------------------------------------------ */
 function renderLoading() {
   resultBox.innerHTML = `
     <div class="skeleton">
@@ -292,9 +246,6 @@ function renderMessage(html) {
   resultBox.innerHTML = `<div class="msg-box">${html}</div>`;
 }
 
-/* ------------------------------------------------------------
-   10. Toast (petit message en bas d'écran)
-   ------------------------------------------------------------ */
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
 function toast(message) {
@@ -304,11 +255,7 @@ function toast(message) {
   toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500);
 }
 
-/* ------------------------------------------------------------
-   11. Démarrage
-   ------------------------------------------------------------ */
 renderTeam();
 
-// Un exemple dès l'ouverture : pas de page vide !
 searchInput.value = "pikachu";
 fetchPokemon("pikachu");

@@ -33,29 +33,39 @@
     <!-- Le résultat s'affiche ici -->
     <section id="result" aria-live="polite"></section>
 
+    <section class="team">
+      <h2>🎯 Mon équipe</h2>
+      <p id="team-empty">Aucun Pokémon attrapé pour l'instant.</p>
+      <div id="team" class="team-grid"></div>
+    </section>
+
     <!-- 🎯 TES 3 MISSIONS -->
     <section class="missions">
       <h2>🎯 Tes 3 missions</h2>
       <div class="mission">
         <div class="mission-head">① <b>Les statistiques</b></div>
-        <p>Dans <code>script.js</code> → <code>renderPokemon</code> : remplace <code>const statsHtml = "";</code>
-           par des barres de PV / Attaque / Défense… grâce aux données <code>pokemon.stats</code>.</p>
-        <p class="hint">💡 Indice : les classes <code>.stat-row</code>, <code>.stat-bar</code>, <code>.stat-fill</code>
-           sont déjà prêtes dans le CSS. Il te suffit de fabriquer les <code>&lt;div&gt;</code> HTML !</p>
+        <p>Dans <code>script.js</code>, trouve la mission ① et affiche d'abord les points de vie (PV).
+           Ajoute ensuite l'attaque et la défense.</p>
+        <p class="hint">💡 Les valeurs sont dans <code>pokemon.stats.hp</code>,
+           <code>pokemon.stats.atk</code> et <code>pokemon.stats.def</code>.
+           Par exemple : <code>const statsHtml = `PV : ${pokemon.stats.hp}`;</code>.</p>
+        <p class="hint">Bonus : transforme les valeurs en barres avec les classes
+           <code>stat-row</code>, <code>stat-label</code>, <code>stat-bar</code>,
+           <code>stat-fill</code> et <code>stat-val</code>. Pour la largeur, calcule valeur / 255 × 100 %.</p>
       </div>
       <div class="mission">
         <div class="mission-head">② <b>Précédent / Suivant</b></div>
-        <p>Remplace <code>const navBtnsHtml = "";</code> par deux boutons qui rappellent
-           <code>fetchPokemon(currentId - 1)</code> et <code>fetchPokemon(currentId + 1)</code>.</p>
-        <p class="hint">💡 Indice : la variable <code>currentId</code> est déjà remplie à chaque affichage.
-           Attention : il n'existe pas de Pokémon avant le n° 1 !</p>
+        <p>À la mission ②, fais fonctionner les boutons « Précédent » et « Suivant ».</p>
+        <p class="hint">💡 Pour le bouton suivant :
+           <code>document.getElementById("next-btn").addEventListener("click", () =&gt; fetchPokemon(currentId + 1));</code>.
+           Fais de même avec <code>prev-btn</code> et <code>currentId - 1</code>.
+           Ajoute une condition <code>if</code> : il n'existe pas de Pokémon avant le n° 1 !</p>
       </div>
       <div class="mission">
         <div class="mission-head">③ <b>Attraper ! (Mon équipe)</b></div>
-        <p>Remplace <code>const catchHtml = "";</code> par un bouton « 🎯 Attraper » qui ajoute
-           le Pokémon courant dans <code>team</code> puis affiche <code>renderTeam()</code>.</p>
-        <p class="hint">💡 Indice : <code>team</code>, <code>loadTeam()</code> et <code>renderTeam()</code>
-           sont déjà écrits en bas de fichier. À toi de les appeler à bon escient !</p>
+        <p>À la mission ③, fais fonctionner le bouton « Attraper » et retrouve le Pokémon dans ton équipe.</p>
+        <p class="hint">💡 Écoute le clic sur <code>catch-btn</code>, comme pour la mission ②.
+           La fonction <code>catchIt</code> ajoute déjà le Pokémon à l'équipe et l'affiche.</p>
       </div>
       <p class="done-tip">Quand c'est fini, ouvre le dossier <code>pokedex/</code> (version correction) pour comparer tes solutions ! 👀</p>
     </section>
