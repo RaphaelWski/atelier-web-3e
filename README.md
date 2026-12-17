@@ -9,8 +9,8 @@ Présentation du métier à des stagiaires de 3e, en deux temps :
 |---------|------|
 | `theorie/` | Deck **Slidev** de la présentation (partie théorique) |
 | `pratique/` | **Hub "menu des missions"** de l'atelier (page statique HTML/CSS/JS) |
-| `pratique/pokedex/` | **Pokédex terminé (la correction)** : toutes les fonctionnalités, interface soignée |
-| `pratique/exercice-pokedex/` | **Pokédex à compléter (l'exercice)** : 3 missions (stats, navigation, attraper) |
+| `pratique/pokedex/` | **Pokédex complet** : une version avec davantage de fonctionnalités |
+| `pratique/exercice-pokedex/` | **Pokédex à personnaliser** : 3 petites missions guidées |
 
 ## 🚀 Lancer la présentation
 
@@ -54,7 +54,7 @@ clic directionnel, `<`/`>` pour naviguer dans le diaporama.
 | 🐸 Ma première page web | [learnhtmlcss.online](https://learnhtmlcss.online/app.html?id=2095) | ⭐ |
 | 🤖 Comprendre l'IA (tokens) | [codedex.io/gen-ai/02-tokens](https://www.codedex.io/gen-ai/02-tokens) | ⭐⭐ |
 | 🧠 JavaScript en jouant | [codedex.io/javascript](https://www.codedex.io/javascript) | ⭐⭐ |
-| 🕵️ Projet Pokédex | [exercice](pratique/exercice-pokedex/index.html) + [correction](pratique/pokedex/index.html) | ⭐⭐⭐ |
+| 🕵️ Projet Pokédex | [exercice](pratique/exercice-pokedex/index.html) + [version complète](pratique/pokedex/index.html) | ⭐⭐⭐ |
 
 3. **Bonus** (si finis en avance) : [Flexbox Froggy](https://flexboxfroggy.com/#fr),
    [CSS Diner](https://css-diner.netlify.app/), [Git Branching](https://learngitbranching.js.org/?locale=fr_FR).
@@ -62,16 +62,15 @@ clic directionnel, `<`/`>` pour naviguer dans le diaporama.
 💡 Le hub embarque un **chronomètre de 45 min** (en haut, boutons ▶ / ↺) : lance-le au début de l'atelier !
 
 ### Conseils d'accompagnement
-- **Projet Pokédex (mission la plus technique)** : les stagiaires complètent
-  `exercice-pokedex/script.js` : afficher les statistiques en texte, brancher les
-  boutons de navigation, puis celui qui ajoute un Pokémon à l'équipe. Les barres de
-  statistiques sont un bonus. Les indices sont sur la page et l'équipe est déjà
-  prête à s'afficher. La correction est dans `pokedex/` (« 👀 Voir la correction ») :
-  retrouve les mêmes missions dans `renderPokemon`, avec les barres et quelques
-  fonctionnalités supplémentaires. Les deux utilisent l'**API Tyradex**
-  (https://tyradex.app/) qui accepte les **noms français** — du coup « dracaufeu » ou « évoli »
-  fonctionnent du premier coup, comme le brouillon Gemini. L'exercice charge « pikachu »
-  automatiquement à l'ouverture pour ne jamais montrer une page vide.
+- **Projet Pokédex** : ouvrir `pratique/exercice-pokedex/` dans un éditeur et
+  `index.html` dans le navigateur. Les stagiaires modifient `script.js` pour choisir
+  le Pokémon de départ et ajouter son poids à la fiche, puis `index.html` pour
+  personnaliser un bouton. Après chaque modification : enregistrer et actualiser.
+  Les indices et un exemple de solution sont sur la page ; `moteur.js` contient la
+  partie technique et n'est pas à modifier. En bonus, les élèves peuvent utiliser
+  la navigation et créer une équipe, ou explorer la version complète dans `pokedex/`.
+  Les deux utilisent l'**API Tyradex** (https://tyradex.app/) : une connexion
+  Internet est nécessaire et les noms français comme « dracaufeu » fonctionnent.
 - ⚠️ PokeAPI (l'API officielle) ne répond qu'en anglais : `pokemon-species` permet d'**afficher**
   les noms FR, mais la recherche `/pokemon/dracaufeu` renvoie 404. Tu peux en parler en
   « pour aller plus loin » avec le [tuto officiel](https://pokeapi.co/how-tos/pokedex-promise-v2).

@@ -10,7 +10,7 @@ Vous allez choisir <b>une mission</b> parmi 4. Chaque mission a sa difficulté �
   <div class="card center">🐸 <b>HTML/CSS pas à pas</b><br/><small>facile · on construit sa première page</small></div>
   <div class="card center">🤖 <b>Comprendre l'IA</b><br/><small>moyen · comment l'IA « lit » les mots</small></div>
   <div class="card center">🧠 <b>JavaScript en jouant</b><br/><small>moyen · la logique du code en s'amusant</small></div>
-  <div class="card center">🕵️ <b>Projet Pokédex</b><br/><small>chaud-bouillant 🔥 · on fait parler la PokeAPI</small></div>
+  <div class="card center">🕵️ <b>Projet Pokédex</b><br/><small>on personnalise un Pokédex avec Tyradex</small></div>
 </div>
 
 <div v-click class="mt-8 text-center text-xl">

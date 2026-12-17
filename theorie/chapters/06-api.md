@@ -54,5 +54,5 @@ La <b>PokeAPI</b> (Pokémon) répond aux requêtes <b>HTTP</b>… en données br
 @@@ notes
 - OUVREZ Hoppscotch (ou direct PokeAPI dans le navigateur si plus simple). Collez l'URL, envoyez, affichez le JSON.
 - Chaque stagiaire choisit un Pokémon. Montrer que le navigateur sait aussi afficher du JSON.
-- C'est exactement la data qu'utilisera le projet Pokédex dans l'atelier.
+- L'atelier Pokédex utilise une autre API, Tyradex, qui fournit aussi des noms français.
 @@@

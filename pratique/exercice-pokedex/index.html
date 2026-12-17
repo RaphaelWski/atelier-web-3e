@@ -4,21 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mon Pokédex 🕵️ — mission à compléter</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 
   <header class="pokedex-header">
     <h1>🕵️ Mon Pokédex</h1>
     <p class="sub">
-      Même API que la démo : <a href="https://tyradex.app/" target="_blank" rel="noopener">Tyradex</a>,
-      les noms sont en français. Il ne manque que <b>toi</b> pour le finir ! 🧩
+      Personnalise ton Pokédex et découvre comment il utilise
+      <a href="https://tyradex.app/" target="_blank" rel="noopener">Tyradex</a> ! 🧩
     </p>
   </header>
 
   <main class="pokedex-main">
 
-    <!-- Recherche (ça, ça marche déjà) -->
     <section class="search">
       <input
         id="search-input"
@@ -30,7 +29,6 @@
       <button id="random-btn" class="btn ghost">🎲 Surprise</button>
     </section>
 
-    <!-- Le résultat s'affiche ici -->
     <section id="result" aria-live="polite"></section>
 
     <section class="team">
@@ -39,41 +37,49 @@
       <div id="team" class="team-grid"></div>
     </section>
 
-    <!-- 🎯 TES 3 MISSIONS -->
     <section class="missions">
       <h2>🎯 Tes 3 missions</h2>
+      <p>Ouvre le dossier <code>pratique/exercice-pokedex</code> dans ton éditeur.
+         Après chaque changement, enregistre le fichier (<code>Ctrl+S</code>), puis actualise cette page.
+         Pas besoin de modifier <code>moteur.js</code>.</p>
       <div class="mission">
-        <div class="mission-head">① <b>Les statistiques</b></div>
-        <p>Dans <code>script.js</code>, trouve la mission ① et affiche d'abord les points de vie (PV).
-           Ajoute ensuite l'attaque et la défense.</p>
-        <p class="hint">💡 Les valeurs sont dans <code>pokemon.stats.hp</code>,
-           <code>pokemon.stats.atk</code> et <code>pokemon.stats.def</code>.
-           Par exemple : <code>const statsHtml = `PV : ${pokemon.stats.hp}`;</code>.</p>
-        <p class="hint">Bonus : transforme les valeurs en barres avec les classes
-           <code>stat-row</code>, <code>stat-label</code>, <code>stat-bar</code>,
-           <code>stat-fill</code> et <code>stat-val</code>. Pour la largeur, calcule valeur / 255 × 100 %.</p>
+        <div class="mission-head">① <b>Choisis ton Pokémon</b></div>
+        <p>Dans <code>script.js</code>, remplace <code>pikachu</code> par le nom français d'un autre Pokémon,
+           par exemple <code>dracaufeu</code>. Garde les guillemets !</p>
+        <p class="hint">💡 Après actualisation, ton Pokémon apparaît dès l'ouverture de la page.</p>
       </div>
       <div class="mission">
-        <div class="mission-head">② <b>Précédent / Suivant</b></div>
-        <p>À la mission ②, fais fonctionner les boutons « Précédent » et « Suivant ».</p>
-        <p class="hint">💡 Pour le bouton suivant :
-           <code>document.getElementById("next-btn").addEventListener("click", () =&gt; fetchPokemon(currentId + 1));</code>.
-           Fais de même avec <code>prev-btn</code> et <code>currentId - 1</code>.
-           Ajoute une condition <code>if</code> : il n'existe pas de Pokémon avant le n° 1 !</p>
+        <div class="mission-head">② <b>Complète sa fiche</b></div>
+        <p>Dans <code>script.js</code>, la taille est déjà affichée.
+           Ajoute le poids sur une nouvelle ligne, juste après la ligne de la taille.</p>
+        <p class="hint">💡 Recopie la ligne de la taille : remplace <code>Taille</code> par <code>Poids</code>
+           et <code>pokemon.height</code> par <code>pokemon.weight</code>.
+           Le texte entre <code>${</code> et <code>}</code> est remplacé par la donnée reçue.</p>
       </div>
       <div class="mission">
-        <div class="mission-head">③ <b>Attraper ! (Mon équipe)</b></div>
-        <p>À la mission ③, fais fonctionner le bouton « Attraper » et retrouve le Pokémon dans ton équipe.</p>
-        <p class="hint">💡 Écoute le clic sur <code>catch-btn</code>, comme pour la mission ②.
-           La fonction <code>catchIt</code> ajoute déjà le Pokémon à l'équipe et l'affiche.</p>
+        <div class="mission-head">③ <b>Personnalise un bouton</b></div>
+        <p>Dans <code>index.html</code>, trouve le bouton qui affiche « Chercher ».
+           Remplace ce mot par un texte de ton choix, par exemple « Trouver ! ».</p>
+        <p class="hint">💡 Modifie seulement le texte entre <code>&lt;button ...&gt;</code> et
+           <code>&lt;/button&gt;</code> : le bouton doit encore fonctionner.</p>
       </div>
-      <p class="done-tip">Quand c'est fini, ouvre le dossier <code>pokedex/</code> (version correction) pour comparer tes solutions ! 👀</p>
+      <details>
+        <summary>👀 Voir un exemple de solution</summary>
+        <p>Dans <code>script.js</code> : <code>const pokemonDeDepart = "dracaufeu";</code></p>
+        <p>Juste après la ligne de la taille : <code>&lt;p&gt;⚖️ Poids : ${pokemon.weight}&lt;/p&gt;</code></p>
+        <p>Dans <code>index.html</code> : <code>&lt;button id="search-btn" class="btn"&gt;Trouver !&lt;/button&gt;</code></p>
+      </details>
+      <p class="hint">Si ça ne marche pas, vérifie les guillemets, enregistre et actualise.
+         Le Pokédex a aussi besoin d'une connexion Internet.</p>
+      <p class="done-tip">Bonus : explore les boutons « Précédent », « Suivant » et « Attraper » pour créer ton équipe.
+         Tu peux aussi découvrir le <a href="../pokedex/index.html">Pokédex complet</a> !</p>
     </section>
 
     <p class="back">← <a href="../index.html">Retour au menu des missions</a></p>
 
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
+  <script src="moteur.js?v=4"></script>
 </body>
 </html>
