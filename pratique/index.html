@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Dev Web 🎮 — Choisis ta mission</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="logo">💻 <b>Atelier Dev Web</b></span>
+      <div class="timer" id="timer" title="Chronomètre de l'atelier (45 min)">
+        <span id="timer-display">45:00</span>
+        <div class="timer-btns">
+          <button id="timer-start" class="mini-btn">▶</button>
+          <button id="timer-reset" class="mini-btn">↺</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Intro -->
+    <section class="hero">
+      <h1>🎮 Choisis ta mission</h1>
+      <p class="sub">
+        45 minutes pour explorer le métier de <b>développeur web</b>.
+        Choisis <b>une mission</b>… et c'est parti ! 🚀
+      </p>
+      <div class="steps">
+        <div class="step"><b>1.</b> Choisis une mission</div>
+        <div class="step"><b>2.</b> Clique sur « Démarrer »</div>
+        <div class="step"><b>3.</b> Ouvre ta mission dans l'onglet</div>
+        <div class="step"><b>4.</b> À la fin : <b>on refait un point ensemble</b> 🎉</div>
+      </div>
+    </section>
+
+    <!-- Cartes missions -->
+    <section class="missions" id="missions">
+      <h2>Les 4 missions</h2>
+      <div class="cards">
+
+        <!-- Mission 1 -->
+        <article class="card" data-mission="html-css">
+          <div class="card-head">
+            <span class="emoji">🐸</span>
+            <div>
+              <h3>Ma première page web</h3>
+              <span class="stars">⭐</span>
+            </div>
+          </div>
+          <p class="blurb">
+            Un cours pas-à-pas pour construire ta <b>première page HTML/CSS</b>.
+            Parfait pour démarrer, résultat immédiat !
+          </p>
+          <ul class="learn">
+            <li>🧱 Écrire du HTML (structure)</li>
+            <li>🎨 Ajouter du CSS (le style)</li>
+            <li>👀 Voir ton code devenir une vraie page</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://learnhtmlcss.online/app.html?id=2095">Démarrer ↗</a>
+            <label class="done"><input type="checkbox" data-flag="html-css" /> Mission réussie ✅</label>
+          </div>
+        </article>
+
+        <!-- Mission 2 -->
+        <article class="card" data-mission="ia-tokens">
+          <div class="card-head">
+            <span class="emoji">🤖</span>
+            <div>
+              <h3>Comprendre l'IA</h3>
+              <span class="stars">⭐⭐</span>
+            </div>
+          </div>
+          <p class="blurb">
+            Comment l'IA « lit » les mots ? Découvre la notion de <b>tokens</b>,
+            les petites briques que l'IA découpe pour comprendre.
+          </p>
+          <ul class="learn">
+            <li>🧩 Comment l'IA découpe le langage</li>
+            <li>🔤 Tokens, un peu de math amusante</li>
+            <li>💡 Pourquoi « prompt » = métier de demain</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.codedex.io/gen-ai/02-tokens">Démarrer ↗</a>
+            <label class="done"><input type="checkbox" data-flag="ia-tokens" /> Mission réussie ✅</label>
+          </div>
+        </article>
+
+        <!-- Mission 3 -->
+        <article class="card" data-mission="js">
+          <div class="card-head">
+            <span class="emoji">🧠</span>
+            <div>
+              <h3>JavaScript en jouant</h3>
+              <span class="stars">⭐⭐</span>
+            </div>
+          </div>
+          <p class="blurb">
+            Le <b>cerveau du web</b> ! Un terrain de jeu interactif pour apprendre
+            la logique du code : boucles, conditions, fonctions.
+          </p>
+          <ul class="learn">
+            <li>🧠 La logique de programmation</li>
+            <li>🔁 Boucles et conditions</li>
+            <li>🕹️ Du code qui « réagit » comme un vrai site</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" target="_blank" rel="noopener"
+               href="https://www.codedex.io/javascript">Démarrer ↗</a>
+            <label class="done"><input type="checkbox" data-flag="js" /> Mission réussie ✅</label>
+          </div>
+        </article>
+
+        <!-- Mission 4 -->
+        <article class="card hot" data-mission="pokedex">
+          <div class="card-head">
+            <span class="emoji">🕵️</span>
+            <div>
+              <h3>Projet : mon Pokédex</h3>
+              <span class="stars">⭐⭐⭐</span>
+              <span class="badge-hot">🔥 Le plus technique</span>
+            </div>
+          </div>
+          <p class="blurb">
+            Construis un vrai mini-Pokédex qui parle à une <b>API en français</b> !
+            Un code de départ est prêt : complète les 3 missions, puis compare avec la correction.
+          </p>
+          <ul class="learn">
+            <li>📡 Faire parler une vraie API (fetch + promesses)</li>
+            <li>🧩 3 missions : stats, navigation, équipe</li>
+            <li>🐉 Dracaufeu, Évoli… à toi de jouer</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="exercice-pokedex/index.html">Commencer l'exercice 🐾</a>
+            <a class="btn ghost" href="pokedex/index.html">👀 Voir la correction</a>
+            <label class="done"><input type="checkbox" data-flag="pokedex" /> Mission réussie ✅</label>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bonus -->
+    <section class="bonus">
+      <h2>🎁 En bonus (si tu as terminé la mission)</h2>
+      <div class="cards bonus-cards">
+        <article class="card">
+          <h3>🎮 Flexbox Froggy</h3>
+          <p>Ranger des grenouilles avec du CSS : le jeu culte du web.</p>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://flexboxfroggy.com/#fr">Jouer ↗</a>
+        </article>
+        <article class="card">
+          <h3>🍽️ CSS Diner</h3>
+          <p>Un jeu pour apprendre les <b>sélecteurs CSS</b> en servant des plats.</p>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://css-diner.netlify.app/">Jouer ↗</a>
+        </article>
+        <article class="card">
+          <h3>🌿 Git Branching</h3>
+          <p>Le jeu des experts : apprendre <b>Git</b> en visuel. (Niveau avancé !)</p>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://learngitbranching.js.org/?locale=fr_FR">Jouer ↗</a>
+        </article>
+        <article class="card">
+          <h3>📘 Les anti-sèches</h3>
+          <p>Les fiches mémo <b>quickref.me</b> : tous les langages résumés.</p>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://quickref.me/">Explorer ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        💡 <b>Petite astuce de dev</b> : cette page est elle-même un site web !
+        Tu peux ouvrir ses fichiers (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>)
+        avec un éditeur de code et les modifier. C'est comme ça qu'on apprend. 😉
+      </p>
+      <p class="muted">Séance de découverte · Stagiaires de 3e</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

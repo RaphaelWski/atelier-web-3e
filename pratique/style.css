@@ -1,0 +1,323 @@
+/* ============================================================
+   Atelier Dev Web — thème "Sombre & néon" (cohérent avec le deck)
+   ============================================================ */
+
+:root {
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+  --pink: #f472b6;
+  --bg: #0a0a12;
+  --card: rgba(255, 255, 255, 0.045);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(167, 139, 250, 0.14), transparent 60%),
+    linear-gradient(180deg, #0b0b14 0%, #09090f 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--cyan);
+}
+
+code {
+  background: rgba(167, 139, 250, 0.16);
+  color: #d8b4fe;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 6px;
+  padding: 0 0.4em;
+  font-size: 0.9em;
+}
+
+/* ---------- Barre du haut + chrono ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(10, 10, 18, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.7rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.05rem;
+}
+.logo b {
+  background: linear-gradient(92deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#timer-display {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--violet);
+  text-shadow: 0 0 16px rgba(167, 139, 250, 0.45);
+}
+
+.mini-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.mini-btn:hover {
+  background: rgba(34, 211, 238, 0.2);
+}
+
+/* ---------- Disposition ---------- */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+
+h1,
+h2 {
+  background: linear-gradient(92deg, var(--cyan), var(--violet), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.hero .sub {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 640px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.steps .step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.95rem;
+}
+.steps .step b {
+  color: var(--cyan);
+}
+
+/* ---------- Cartes ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.2rem 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.9);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.card.hot {
+  border-color: rgba(244, 114, 182, 0.45);
+  background: rgba(244, 114, 182, 0.05);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.card-head .emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.stars {
+  color: var(--pink);
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+}
+
+.badge-hot {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(244, 114, 182, 0.2);
+  border: 1px solid rgba(244, 114, 182, 0.5);
+  color: var(--pink);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.blurb {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+ul.learn {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.87rem;
+  opacity: 0.85;
+}
+ul.learn li {
+  margin-bottom: 0.2rem;
+}
+
+.card-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(92deg, var(--cyan), var(--violet));
+  color: #0a0a12;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+  transition: filter 0.15s ease, transform 0.15s ease;
+  font-size: 0.95rem;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: rgba(34, 211, 238, 0.14);
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+.done input {
+  accent-color: var(--cyan);
+  width: 16px;
+  height: 16px;
+}
+.done:has(input:checked) {
+  color: var(--cyan);
+}
+
+/* ---------- Bonus ---------- */
+.bonus-cards .card p {
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.7rem;
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+}

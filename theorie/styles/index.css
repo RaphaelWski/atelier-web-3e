@@ -1,0 +1,197 @@
+/*
+ * Thème "Sombre & néon" pour le deck.
+ * Chargé automatiquement par Slidev (dossier styles/).
+ */
+
+:root {
+  --neon-cyan: #22d3ee;
+  --neon-violet: #a78bfa;
+  --neon-pink: #f472b6;
+  --bg-base: #0a0a12;
+}
+
+/* ---------- Fond général ---------- */
+html,
+body {
+  background: var(--bg-base);
+}
+
+.slidev-layout {
+  background:
+    radial-gradient(1100px 560px at 85% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(900px 540px at -10% 110%, rgba(167, 139, 250, 0.16), transparent 60%),
+    linear-gradient(180deg, #0b0b14 0%, #09090f 100%);
+  color: #e2e8f0;
+}
+
+/* ---------- Titres ---------- */
+.slidev-layout h1 {
+  background: linear-gradient(92deg, var(--neon-cyan) 0%, var(--neon-violet) 60%, var(--neon-pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 42px rgba(34, 211, 238, 0.28);
+  line-height: 1.15;
+}
+
+.slidev-layout h2 {
+  color: #c7d2fe;
+}
+
+.slidev-layout a {
+  color: var(--neon-cyan);
+}
+
+.neon {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+}
+
+.neon-link {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.45);
+}
+.neon-link:hover {
+  color: var(--neon-pink);
+}
+
+/* ---------- Code inline ---------- */
+.slidev-layout :not(pre) > code {
+  background: rgba(167, 139, 250, 0.16);
+  color: #d8b4fe;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.85em;
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.card.center {
+  text-align: center;
+}
+
+.card small {
+  color: #94a3b8;
+}
+
+/* ---------- Cadre iframe "fenêtre app" ---------- */
+.frame {
+  margin: 0.9rem 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 45px rgba(34, 211, 238, 0.16);
+  overflow: hidden;
+  background: #05050a;
+}
+
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: min(400px, 56vh);
+  border: 0;
+}
+
+.frame.hint {
+  padding: 1.1rem 1.3rem;
+  border-style: dashed;
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.04);
+}
+
+.frame-label {
+  text-align: center;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: linear-gradient(92deg, var(--neon-cyan), var(--neon-violet));
+  color: #0a0a12;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 0 26px rgba(34, 211, 238, 0.4);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.btn.big {
+  font-size: 1.15rem;
+  padding: 0.8rem 1.7rem;
+}
+.btn::after {
+  content: none;
+}
+
+/* ---------- Étapes numérotées ---------- */
+.steps .step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.steps .step b {
+  color: var(--neon-cyan);
+}
+
+/* ---------- Pile d'éléments ---------- */
+.stack .stack-item {
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 0.55rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--neon-violet);
+}
+
+/* ---------- Timeline (journée type) ---------- */
+.timeline {
+  position: relative;
+  margin-left: 0.6rem;
+}
+.timeline .tl-item {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 6.4rem;
+}
+.timeline .tl-item::before {
+  content: "";
+  position: absolute;
+  left: 5.6rem;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-violet), transparent);
+}
+.timeline .tl-item span {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  font-size: 0.9rem;
+}
+
+/* ---------- Tableaux / listes sur dark theme ---------- */
+.slidev-layout li {
+  line-height: 1.55;
+}

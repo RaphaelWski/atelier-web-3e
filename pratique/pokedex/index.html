@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Pokédex 🕵️ — version complète</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+  <header class="pokedex-header">
+    <h1>🕵️ Mon Pokédex</h1>
+    <p class="sub">
+      Il parle à l'API <a href="https://tyradex.app/" target="_blank" rel="noopener">Tyradex</a> —
+      des noms en français, comme dans le jeu ! 🎮
+    </p>
+  </header>
+
+  <main class="pokedex-main">
+
+    <!-- Recherche -->
+    <section class="search">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Nom FR ou n° (ex : dracaufeu, 6…)"
+        autocomplete="off"
+      />
+      <button id="search-btn" class="btn">Chercher</button>
+      <button id="random-btn" class="btn ghost">🎲 Surprise</button>
+    </section>
+
+    <!-- Zone d'affichage -->
+    <section id="result" aria-live="polite"></section>
+
+    <!-- Mon équipe -->
+    <section class="team" id="team-section">
+      <h2>🎯 Mon équipe</h2>
+      <p id="team-empty" class="team-empty">Aucun Pokémon attrapé pour l'instant… Appuie sur « Attraper ! » 🐾</p>
+      <div id="team" class="team-grid"></div>
+    </section>
+
+    <p class="back">← <a href="../index.html">Retour au menu des missions</a></p>
+
+  </main>
+
+  <!-- petit retour visuel quand on attrape un Pokémon -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

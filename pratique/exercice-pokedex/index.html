@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Pokédex 🕵️ — mission à compléter</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+  <header class="pokedex-header">
+    <h1>🕵️ Mon Pokédex</h1>
+    <p class="sub">
+      Même API que la démo : <a href="https://tyradex.app/" target="_blank" rel="noopener">Tyradex</a>,
+      les noms sont en français. Il ne manque que <b>toi</b> pour le finir ! 🧩
+    </p>
+  </header>
+
+  <main class="pokedex-main">
+
+    <!-- Recherche (ça, ça marche déjà) -->
+    <section class="search">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Nom FR ou n° (ex : dracaufeu, 6…)"
+        autocomplete="off"
+      />
+      <button id="search-btn" class="btn">Chercher</button>
+      <button id="random-btn" class="btn ghost">🎲 Surprise</button>
+    </section>
+
+    <!-- Le résultat s'affiche ici -->
+    <section id="result" aria-live="polite"></section>
+
+    <!-- 🎯 TES 3 MISSIONS -->
+    <section class="missions">
+      <h2>🎯 Tes 3 missions</h2>
+      <div class="mission">
+        <div class="mission-head">① <b>Les statistiques</b></div>
+        <p>Dans <code>script.js</code> → <code>renderPokemon</code> : remplace <code>const statsHtml = "";</code>
+           par des barres de PV / Attaque / Défense… grâce aux données <code>pokemon.stats</code>.</p>
+        <p class="hint">💡 Indice : les classes <code>.stat-row</code>, <code>.stat-bar</code>, <code>.stat-fill</code>
+           sont déjà prêtes dans le CSS. Il te suffit de fabriquer les <code>&lt;div&gt;</code> HTML !</p>
+      </div>
+      <div class="mission">
+        <div class="mission-head">② <b>Précédent / Suivant</b></div>
+        <p>Remplace <code>const navBtnsHtml = "";</code> par deux boutons qui rappellent
+           <code>fetchPokemon(currentId - 1)</code> et <code>fetchPokemon(currentId + 1)</code>.</p>
+        <p class="hint">💡 Indice : la variable <code>currentId</code> est déjà remplie à chaque affichage.
+           Attention : il n'existe pas de Pokémon avant le n° 1 !</p>
+      </div>
+      <div class="mission">
+        <div class="mission-head">③ <b>Attraper ! (Mon équipe)</b></div>
+        <p>Remplace <code>const catchHtml = "";</code> par un bouton « 🎯 Attraper » qui ajoute
+           le Pokémon courant dans <code>team</code> puis affiche <code>renderTeam()</code>.</p>
+        <p class="hint">💡 Indice : <code>team</code>, <code>loadTeam()</code> et <code>renderTeam()</code>
+           sont déjà écrits en bas de fichier. À toi de les appeler à bon escient !</p>
+      </div>
+      <p class="done-tip">Quand c'est fini, ouvre le dossier <code>pokedex/</code> (version correction) pour comparer tes solutions ! 👀</p>
+    </section>
+
+    <p class="back">← <a href="../index.html">Retour au menu des missions</a></p>
+
+  </main>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
